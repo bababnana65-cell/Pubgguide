@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PUBGM 战术中心 · 绝地求生手游全攻略</title>
+<style>
+  :root {
+    --bg-0: #05060a; --bg-1: #0b1020; --bg-2: #11182f;
+    --neon-orange: #ff8a00; --neon-yellow: #ffd400; --neon-cyan: #00e5ff;
+    --neon-pink: #ff2d95; --neon-green: #29ff8c; --neon-purple: #b975ff;
+    --text: #e8ecff; --text-dim: #9aa3c2;
+    --border: rgba(0, 229, 255, 0.25);
+    --border-strong: rgba(255, 138, 0, 0.55);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Rajdhani", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    background: var(--bg-0); color: var(--text);
+    overflow-x: hidden; line-height: 1.6;
+  }
+  .bg-grid {
+    position: fixed; inset: 0; z-index: -2;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(255, 138, 0, 0.18), transparent 55%),
+      radial-gradient(ellipse at 80% 90%, rgba(0, 229, 255, 0.18), transparent 55%),
+      linear-gradient(180deg, #05060a 0%, #080d1c 100%);
+  }
+  .bg-grid::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0, 229, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 229, 255, 0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  .bg-scan {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(255,255,255,0) 0px, rgba(255,255,255,0) 3px, rgba(255,255,255,0.015) 4px);
+    animation: scan 8s linear infinite;
+  }
+  @keyframes scan { from { transform: translateY(0); } to { transform: translateY(60px); } }
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    background: linear-gradient(180deg, rgba(5,6,10,0.85), rgba(5,6,10,0.55));
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 18px; }
+  .brand-logo {
+    width: 38px; height: 38px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--neon-orange), var(--neon-pink));
+    clip-path: polygon(20% 0, 100% 0, 80% 100%, 0 100%);
+    color: #000; font-weight: 900; font-size: 18px;
+  }
+  .brand-text span { color: var(--neon-orange); }
+  .nav-links { display: flex; gap: 6px; list-style: none; }
+  .nav-links a {
+    color: var(--text-dim); text-decoration: none; padding: 10px 16px;
+    font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 13px;
+    border: 1px solid transparent; transition: all .25s ease;
+    clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+  }
+  .nav-links a:hover { color: var(--neon-yellow); background: rgba(255, 212, 0, 0.08); border-color: rgba(255, 212, 0, 0.4); }
+  .nav-cta {
+    padding: 10px 18px; background: linear-gradient(90deg, var(--neon-orange), var(--neon-pink));
+    color: #000; font-weight: 800; border: none; cursor: pointer;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+    box-shadow: 0 0 20px rgba(255, 138, 0, 0.5);
+    transition: transform .2s ease;
+  }
+  .nav-cta:hover { transform: translateY(-2px) scale(1.03); }
+  .hero { position: relative; min-height: 90vh; display: grid; place-items: center; text-align: center; padding: 80px 24px; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(255, 138, 0, 0.12), transparent 60%); }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 16px; border: 1px solid var(--border-strong);
+    color: var(--neon-orange); font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; font-size: 12px;
+    background: rgba(255, 138, 0, 0.06); margin-bottom: 24px;
+  }
+  .hero-tag .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--neon-orange); box-shadow: 0 0 10px var(--neon-orange); animation: blink 1.4s infinite; }
+  @keyframes blink { 50% { opacity: .3; } }
+  .hero h1 {
+    font-size: clamp(40px, 7vw, 88px); font-weight: 900; line-height: 1.05;
+    letter-spacing: 2px; text-transform: uppercase;
+    background: linear-gradient(180deg, #fff 0%, #ff8a00 60%, #ff2d95 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 40px rgba(255, 138, 0, 0.25);
+    margin-bottom: 16px;
+  }
+  .hero h1 .glitch { display: inline-block; position: relative; color: var(--neon-cyan); -webkit-text-fill-color: var(--neon-cyan); }
+  .hero h1 .glitch::before, .hero h1 .glitch::after { content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%; }
+  .hero h1 .glitch::before { color: var(--neon-pink); -webkit-text-fill-color: var(--neon-pink); transform: translate(2px, 0); mix-blend-mode: screen; animation: glitch1 3s infinite; }
+  .hero h1 .glitch::after { color: var(--neon-orange); -webkit-text-fill-color: var(--neon-orange); transform: translate(-2px, 0); mix-blend-mode: screen; animation: glitch2 3s infinite; }
+  @keyframes glitch1 { 0%,90%,100% { transform: translate(2px,0); } 92% { transform: translate(-3px, 1px); } 94% { transform: translate(4px,-2px); } }
+  @keyframes glitch2 { 0%,90%,100% { transform: translate(-2px,0); } 92% { transform: translate(3px,-1px); } 94% { transform: translate(-4px, 2px); } }
+  .hero p { color: var(--text-dim); max-width: 720px; margin: 0 auto 36px; font-size: 18px; }
+  .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary, .btn-ghost {
+    padding: 14px 28px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; font-size: 14px; cursor: pointer;
+    text-decoration: none; transition: all .25s ease;
+    clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+  }
+  .btn-primary { background: linear-gradient(90deg, var(--neon-orange), var(--neon-yellow)); color: #000; border: none; box-shadow: 0 0 30px rgba(255, 138, 0, 0.5); }
+  .btn-primary:hover { transform: translateY(-3px); }
+  .btn-ghost { background: transparent; color: var(--neon-cyan); border: 1px solid var(--neon-cyan); }
+  .btn-ghost:hover { background: rgba(0, 229, 255, 0.1); box-shadow: 0 0 20px rgba(0, 229, 255, 0.4); }
+  .stat-bar { margin-top: 60px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; max-width: 900px; width: 100%; background: var(--border); border: 1px solid var(--border); }
+  .stat-bar .item { background: rgba(11, 16, 32, 0.85); padding: 18px 12px; text-align: center; }
+  .stat-bar .num { font-size: 32px; font-weight: 900; color: var(--neon-yellow); text-shadow: 0 0 14px rgba(255,212,0,0.4); }
+  .stat-bar .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--text-dim); margin-top: 4px; }
+  section.block { max-width: 1280px; margin: 0 auto; padding: 100px 28px; position: relative; }
+  .section-head { margin-bottom: 50px; display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .section-head .title-wrap { display: flex; flex-direction: column; gap: 6px; }
+  .section-head .eyebrow { color: var(--neon-orange); font-size: 13px; letter-spacing: 4px; text-transform: uppercase; font-weight: 700; }
+  .section-head h2 { font-size: clamp(32px, 4vw, 52px); font-weight: 900; text-transform: uppercase; letter-spacing: 2px; line-height: 1; }
+  .section-head h2 .accent { color: var(--neon-cyan); text-shadow: 0 0 18px rgba(0, 229, 255, 0.5); }
+  .section-head .sub { color: var(--text-dim); max-width: 360px; text-align: right; font-size: 14px; }
+  .weapon-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 28px; }
+  .weapon-tabs button {
+    padding: 10px 22px; background: rgba(11, 16, 32, 0.7); color: var(--text-dim);
+    border: 1px solid var(--border); cursor: pointer; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase; font-size: 12px;
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+    transition: all .2s ease;
+  }
+  .weapon-tabs button:hover { color: var(--text); }
+  .weapon-tabs button.active { background: linear-gradient(90deg, var(--neon-orange), var(--neon-pink)); color: #000; border-color: transparent; box-shadow: 0 0 18px rgba(255, 138, 0, 0.5); }
+  .weapon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+  .weapon-card {
+    position: relative; padding: 22px;
+    background: linear-gradient(160deg, rgba(17, 24, 47, 0.95), rgba(11, 16, 32, 0.9));
+    border: 1px solid var(--border); overflow: hidden;
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .weapon-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-orange), transparent); opacity: 0; transition: opacity .25s ease; }
+  .weapon-card:hover { transform: translateY(-6px); border-color: var(--neon-orange); }
+  .weapon-card:hover::before { opacity: 1; }
+  .weapon-card .row1 { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 10px; }
+  .weapon-card .name { font-size: 22px; font-weight: 900; letter-spacing: 1px; }
+  .weapon-card .badges { display: flex; gap: 4px; flex-wrap: wrap; }
+  .weapon-card .badge { padding: 4px 8px; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; border: 1px solid; }
+  .badge.t1 { color: var(--neon-pink); border-color: var(--neon-pink); }
+  .badge.t2 { color: var(--neon-yellow); border-color: var(--neon-yellow); }
+  .badge.t3 { color: var(--neon-cyan); border-color: var(--neon-cyan); }
+  .badge.cp { color: var(--neon-purple); border-color: var(--neon-purple); background: rgba(185,117,255,0.1); }
+  .weapon-card .type { font-size: 11px; color: var(--text-dim); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; display: flex; gap: 12px; }
+  .weapon-card .type b { color: var(--neon-cyan); font-weight: 700; }
+  .dmg-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 14px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .dmg-row .dmg-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); }
+  .dmg-row .dmg-val { font-size: 28px; font-weight: 900; color: var(--neon-yellow); text-shadow: 0 0 12px rgba(255,212,0,0.4); line-height: 1; }
+  .dmg-row .dmg-unit { font-size: 12px; color: var(--text-dim); }
+  .stat-row { display: grid; grid-template-columns: 64px 1fr 30px; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 12px; }
+  .stat-row .lab { color: var(--text-dim); letter-spacing: 1px; text-transform: uppercase; }
+  .stat-row .num2 { text-align: right; font-weight: 700; color: var(--neon-yellow); }
+  .bar { height: 6px; background: rgba(255,255,255,0.06); position: relative; overflow: hidden; }
+  .bar i { position: absolute; top: 0; left: 0; height: 100%; background: linear-gradient(90deg, var(--neon-orange), var(--neon-pink)); box-shadow: 0 0 10px rgba(255, 138, 0, 0.5); }
+  .weapon-card .tip { margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(255,255,255,0.08); font-size: 13px; color: var(--text-dim); }
+  .weapon-card .tip b { color: var(--neon-cyan); font-weight: 700; }
+  .map-wrap { display: grid; grid-template-columns: 320px 1fr; gap: 24px; }
+  .map-list { display: flex; flex-direction: column; gap: 8px; }
+  .map-pill { padding: 16px 18px; background: rgba(11, 16, 32, 0.85); border: 1px solid var(--border); cursor: pointer; display: flex; align-items: center; justify-content: space-between; transition: all .2s ease; }
+  .map-pill:hover { border-color: var(--neon-cyan); }
+  .map-pill.active { border-color: var(--neon-orange); background: linear-gradient(90deg, rgba(255,138,0,0.16), rgba(255,138,0,0.02)); box-shadow: inset 3px 0 0 var(--neon-orange); }
+  .map-pill .mt { font-weight: 800; letter-spacing: 1.5px; font-size: 15px; text-transform: uppercase; }
+  .map-pill .ms { font-size: 11px; color: var(--text-dim); letter-spacing: 1px; }
+  .map-pill .mr { font-size: 10px; padding: 3px 8px; color: var(--neon-yellow); border: 1px solid var(--neon-yellow); }
+  .map-detail { background: linear-gradient(160deg, rgba(17, 24, 47, 0.95), rgba(11, 16, 32, 0.9)); border: 1px solid var(--border); padding: 30px; display: none; }
+  .map-detail.show { display: block; animation: fadein .4s ease; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .map-detail h3 { font-size: 28px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .map-detail h3 .accent { color: var(--neon-orange); }
+  .map-detail .meta { color: var(--text-dim); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 24px; }
+  .map-detail .meta span { color: var(--neon-cyan); }
+  .map-detail .desc { color: var(--text-dim); margin-bottom: 26px; }
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .info-card { padding: 16px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.06); border-left: 3px solid var(--neon-cyan); }
+  .info-card.warn { border-left-color: var(--neon-pink); }
+  .info-card.tip { border-left-color: var(--neon-yellow); }
+  .info-card.win { border-left-color: var(--neon-green); }
+  .info-card .h { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--neon-cyan); margin-bottom: 6px; font-weight: 700; }
+  .info-card.warn .h { color: var(--neon-pink); }
+  .info-card.tip .h { color: var(--neon-yellow); }
+  .info-card.win .h { color: var(--neon-green); }
+  .info-card p { font-size: 13px; color: var(--text); }
+  .skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .skill-card { position: relative; padding: 26px; background: linear-gradient(160deg, rgba(17, 24, 47, 0.95), rgba(11, 16, 32, 0.9)); border: 1px solid var(--border); overflow: hidden; transition: all .25s ease; }
+  .skill-card::after { content: ""; position: absolute; right: -40px; bottom: -40px; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 138, 0, 0.18), transparent 70%); }
+  .skill-card:hover { border-color: var(--neon-pink); transform: translateY(-4px); }
+  .skill-card .num3 { font-size: 56px; font-weight: 900; color: transparent; -webkit-text-stroke: 1.5px var(--neon-orange); line-height: 1; margin-bottom: 8px; letter-spacing: -2px; }
+  .skill-card h4 { font-size: 19px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; }
+  .skill-card p { font-size: 14px; color: var(--text-dim); }
+  .skill-card .meta { margin-top: 16px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .skill-card .chip { padding: 3px 10px; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--neon-cyan); border: 1px solid rgba(0, 229, 255, 0.4); background: rgba(0, 229, 255, 0.06); }
+  .sens-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 30px; }
+  .sens-card { padding: 24px; background: rgba(11, 16, 32, 0.85); border: 1px solid var(--border); }
+  .sens-card h5 { font-size: 14px; font-weight: 800; color: var(--neon-orange); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+  .sens-card table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .sens-card th, .sens-card td { padding: 8px 6px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .sens-card th { color: var(--text-dim); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; }
+  .sens-card td { color: var(--text); }
+  .sens-card td strong { color: var(--neon-yellow); }
+  .data-note { margin-top: 28px; padding: 14px 18px; background: rgba(0, 229, 255, 0.04); border-left: 3px solid var(--neon-cyan); font-size: 12px; color: var(--text-dim); letter-spacing: 0.5px; }
+  .data-note b { color: var(--neon-cyan); }
+  footer { border-top: 1px solid var(--border); padding: 40px 28px; text-align: center; color: var(--text-dim); font-size: 13px; letter-spacing: 1px; }
+  footer .brand { justify-content: center; margin-bottom: 10px; }
+  footer .links { display: flex; gap: 22px; justify-content: center; margin-bottom: 18px; flex-wrap: wrap; }
+  footer .links a { color: var(--text-dim); text-decoration: none; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+  footer .links a:hover { color: var(--neon-orange); }
+  footer .copy { font-size: 11px; opacity: .7; }
+  footer .copy a { color: var(--neon-cyan); text-decoration: none; }
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .stat-bar { grid-template-columns: repeat(2, 1fr); }
+    .map-wrap { grid-template-columns: 1fr; }
+    .sens-wrap { grid-template-columns: 1fr; }
+    .section-head { flex-direction: column; align-items: flex-start; }
+    .section-head .sub { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-scan"></div>
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand"><div class="brand-logo">P</div><div class="brand-text">PUBGM<span>·战术中心</span></div></div>
+    <ul class="nav-links">
+      <li><a href="#weapons">武器装备</a></li>
+      <li><a href="#maps">地图战术</a></li>
+      <li><a href="#skills">进阶技巧</a></li>
+      <li><a href="#sens">灵敏度</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('weapons').scrollIntoView({behavior:'smooth'})">立即出征</button>
+  </div>
+</nav>
+<header class="hero">
+  <div>
+    <div class="hero-tag"><span class="dot"></span>VERSION 41.1 · NEW META</div>
+    <h1>最强 <span class="glitch" data-text="吃鸡">吃鸡</span><br/>实战攻略</h1>
+    <p>PUBG MOBILE 是被全球超过 10 亿玩家选择的免费大逃杀手游。本站汇总最新版本（v41.1）的官方武器数据、8 张经典地图战术与高玩进阶技巧，助你从青铜冲上战神。</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#weapons">查看武器配装</a>
+      <a class="btn-ghost" href="#maps">解析所有地图</a>
+    </div>
+    <div class="stat-bar">
+      <div class="item"><div class="num">10亿+</div><div class="lbl">全球玩家</div></div>
+      <div class="item"><div class="num">8</div><div class="lbl">经典地图</div></div>
+      <div class="item"><div class="num">40+</div><div class="lbl">主流武器</div></div>
+      <div class="item"><div class="num">10min</div><div class="lbl">极速对局</div></div>
+    </div>
+  </div>
+</header>
+<section class="block" id="weapons">
+  <div class="section-head">
+    <div class="title-wrap"><div class="eyebrow">// SECTION 01 - ARSENAL · v41.1</div><h2>武器装备 <span class="accent">数据库</span></h2></div>
+    <div class="sub">基础伤害值取自最新版本 v41.1 ·「空投」标签为补给箱专属武器</div>
+  </div>
+  <div class="weapon-tabs" id="weaponTabs">
+    <button class="active" data-cat="ar">突击步枪 AR</button>
+    <button data-cat="sr">狙击步枪 SR</button>
+    <button data-cat="dmr">精确射手 DMR</button>
+    <button data-cat="smg">冲锋枪 SMG</button>
+    <button data-cat="lmg">机枪 LMG</button>
+    <button data-cat="sg">霰弹枪 SG</button>
+  </div>
+  <div class="weapon-grid" id="weaponGrid"></div>
+  <div class="data-note"><b>数据说明：</b>武器基础伤害值（HP/弹）来自 PUBG v41.1 战场数据。命中头部、躯干、四肢的伤害需再乘以部位系数与盔甲减伤系数。空投武器仅可在补给箱中获取。</div>
+</section>
+<section class="block" id="maps">
+  <div class="section-head">
+    <div class="title-wrap"><div class="eyebrow">// SECTION 02 - BATTLEGROUND</div><h2>经典模式 <span class="accent">8 张地图</span></h2></div>
+    <div class="sub">点击地图查看跳点、转移路线与决赛圈打法</div>
+  </div>
+  <div class="map-wrap">
+    <div class="map-list" id="mapList"></div>
+    <div id="mapDetailWrap"></div>
+  </div>
+</section>
+<section class="block" id="skills">
+  <div class="section-head">
+    <div class="title-wrap"><div class="eyebrow">// SECTION 03 - PRO TACTICS</div><h2>进阶 <span class="accent">操作技巧</span></h2></div>
+    <div class="sub">从段位卡瓶颈到打法升级 · 高玩都在用的核心技巧</div>
+  </div>
+  <div class="skill-grid" id="skillGrid"></div>
+</section>
+<section class="block" id="sens">
+  <div class="section-head">
+    <div class="title-wrap"><div class="eyebrow">// SECTION 04 - SETUP</div><h2>灵敏度 <span class="accent">参考配置</span></h2></div>
+    <div class="sub">高玩通用方案 · 在此基础上微调 ±5% 适配自己手感</div>
+  </div>
+  <div class="sens-wrap">
+    <div class="sens-card">
+      <h5>// 镜头灵敏度（不开火）</h5>
+      <table>
+        <thead><tr><th>视角</th><th>推荐值</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td>第三人称无镜</td><td><strong>120%</strong></td><td>无镜跑图、刚枪转身</td></tr>
+          <tr><td>第一人称无镜</td><td><strong>110%</strong></td><td>FPP 模式</td></tr>
+          <tr><td>红点 / 全息</td><td><strong>52%</strong></td><td>近距离腰射</td></tr>
+          <tr><td>2 倍镜</td><td><strong>40%</strong></td><td>中距离压枪</td></tr>
+          <tr><td>3 倍镜 / 红点ACOG</td><td><strong>30%</strong></td><td>稳定中距离爆头</td></tr>
+          <tr><td>4 倍镜</td><td><strong>22%</strong></td><td>主流标尺、压第一发</td></tr>
+          <tr><td>6 倍镜</td><td><strong>14%</strong></td><td>狙击微调瞄准</td></tr>
+          <tr><td>8 倍镜</td><td><strong>10%</strong></td><td>远距离静态</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sens-card">
+      <h5>// 开火镜头灵敏度（压枪）</h5>
+      <table>
+        <thead><tr><th>视角</th><th>推荐值</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td>红点 / 全息</td><td><strong>60%</strong></td><td>近距离全自动</td></tr>
+          <tr><td>2 倍镜</td><td><strong>40%</strong></td><td>下压幅度小</td></tr>
+          <tr><td>3 倍镜</td><td><strong>30%</strong></td><td>中距离主压</td></tr>
+          <tr><td>4 倍镜</td><td><strong>20%</strong></td><td>4倍连发主力值</td></tr>
+          <tr><td>6 倍镜</td><td><strong>10%</strong></td><td>狙打点射</td></tr>
+          <tr><td>陀螺仪（始终开启）</td><td><strong>300%</strong></td><td>开镜后微调下压</td></tr>
+          <tr><td>布局推荐</td><td><strong>四指 / 六指</strong></td><td>边走边打、边压边瞄</td></tr>
+          <tr><td>陀螺仪类型</td><td><strong>仅开镜时开启</strong></td><td>不影响日常拖屏</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="brand"><div class="brand-logo">P</div><div class="brand-text">PUBGM<span>·战术中心</span></div></div>
+  <div class="links"><a href="#weapons">武器装备</a><a href="#maps">地图战术</a><a href="#skills">进阶技巧</a><a href="#sens">灵敏度</a></div>
+  <div class="copy">数据来源：<a href="https://www.pubgmobile.com/" target="_blank">PUBG MOBILE 官网</a> · <a href="https://pubgstatistics.com/weapons" target="_blank">PUBG Statistics v41.1</a><br/>© 2026 KRAFTON, Inc. / Proxima Beta · 本站为玩家攻略站，非官方网站。</div>
+</footer>
+<script>
+const WEAPONS = {
+  ar: [
+    { name: "Mk47 Mutant", tier: "T2", cp: false, dmg: 49, ammo: "7.62mm", cap: 20, s: { 威力: 88, 射速: 60, 后坐力: 60, 稳定性: 70 }, tip: "<b>双发模式之王</b>。两枪点射伤害爆表，但只能两连发或单发，无全自动。容量小，建议配扩容。" },
+    { name: "AKM", tier: "T2", cp: false, dmg: 48, ammo: "7.62mm", cap: 30, s: { 威力: 86, 射速: 70, 后坐力: 80, 稳定性: 50 }, tip: "<b>近战伤害王</b>。两枪二级头爆头秒杀，但后坐力大、无脚架槽位。配 2 倍/红点点射效果好。" },
+    { name: "Groza", tier: "T1", cp: true, dmg: 47, ammo: "7.62mm", cap: 30, s: { 威力: 84, 射速: 95, 后坐力: 65, 稳定性: 75 }, tip: "<b>空投顶级AR</b>。射速最高、伤害稳，仅空投获取。可装消音器+扩容，是 Erangel 决赛圈梦中情枪。" },
+    { name: "Beryl M762", tier: "T1", cp: false, dmg: 44, ammo: "7.62mm", cap: 30, s: { 威力: 78, 射速: 90, 后坐力: 75, 稳定性: 60 }, tip: "<b>近战之王</b>。射速高+伤害高的均衡选择，但后坐力恐怖。建议三连发模式，配 2 倍/红点。" },
+    { name: "ACE32", tier: "T1", cp: false, dmg: 43, ammo: "7.62mm", cap: 40, s: { 威力: 76, 射速: 85, 后坐力: 55, 稳定性: 80 }, tip: "<b>新版本黑马</b>。后坐力比 AKM 小很多，自带 40 发弹匣，是 7.62 系最稳的全自动 AR。" },
+    { name: "M16A4", tier: "T3", cp: false, dmg: 43, ammo: "5.56mm", cap: 30, s: { 威力: 76, 射速: 75, 后坐力: 30, 稳定性: 88 }, tip: "<b>三连发专精</b>。无全自动模式，但单发与三连发极稳。中距离 4 倍点射强势，近战吃亏。" },
+    { name: "QBZ", tier: "T2", cp: false, dmg: 42, ammo: "5.56mm", cap: 30, s: { 威力: 74, 射速: 85, 后坐力: 35, 稳定性: 90 }, tip: "<b>萨诺神枪</b>。Sanhok / Karakin 限定刷新，无脚架槽位。后坐力比 M416 还小，新手入门极佳。" },
+    { name: "SCAR-L", tier: "T2", cp: false, dmg: 42, ammo: "5.56mm", cap: 30, s: { 威力: 74, 射速: 80, 后坐力: 30, 稳定性: 92 }, tip: "<b>新手友好枪</b>。后坐力极小、稳定性高，作为副枪可与 M416 换枪过渡。" },
+    { name: "AUG A3", tier: "T1", cp: false, dmg: 40, ammo: "5.56mm", cap: 30, s: { 威力: 70, 射速: 85, 后坐力: 25, 稳定性: 95 }, tip: "<b>满配最稳AR</b>。后坐力比 M416 还低，远距离扫枪精准度顶级，2026 版本最强 5.56 AR。" },
+    { name: "M416", tier: "T1", cp: false, dmg: 40, ammo: "5.56mm", cap: 30, s: { 威力: 70, 射速: 85, 后坐力: 35, 稳定性: 90 }, tip: "<b>万金油枪王</b>。配补偿+握把+托腮板+扩容后压枪极稳，全段位通用之选。" },
+    { name: "Famas G2", tier: "T2", cp: false, dmg: 39, ammo: "5.56mm", cap: 25, s: { 威力: 68, 射速: 95, 后坐力: 50, 稳定性: 75 }, tip: "<b>射速最快AR</b>。Rondo 限定刷新，0.075s 射速吊打全场。容量仅 25 发，需扩容。" },
+    { name: "G36C", tier: "T2", cp: false, dmg: 41, ammo: "5.56mm", cap: 30, s: { 威力: 72, 射速: 80, 后坐力: 30, 稳定性: 90 }, tip: "<b>维寒迪限定</b>。综合性能与 M416 接近，无法装托腮板。" }
+  ],
+  sr: [
+    { name: "Lynx AMR", tier: "T1", cp: true, dmg: 118, ammo: ".50 BMG", cap: 5, s: { 威力: 100, 射速: 25, 子弹下坠: 15, 穿透: 100 }, tip: "<b>反器材狙击</b>。Rondo 空投限定，可一发击穿三级头+三级甲。射速极慢，需精准命中。" },
+    { name: "AWM", tier: "T1", cp: true, dmg: 105, ammo: ".300 Magnum", cap: 5, s: { 威力: 98, 射速: 30, 子弹下坠: 20, 穿透: 95 }, tip: "<b>狙王</b>。三级头一枪秒，弹道平直近乎无下坠，专属 .300 Magnum 子弹仅空投获取。" },
+    { name: "Kar98K", tier: "T1", cp: false, dmg: 79, ammo: "7.62mm", cap: 5, s: { 威力: 80, 射速: 35, 子弹下坠: 50, 穿透: 75 }, tip: "<b>性价比之王</b>。二级头一枪秒，地图常驻、子弹普及，1.7s 拉栓，全段位主力地图狙。" },
+    { name: "Mosin-Nagant", tier: "T1", cp: false, dmg: 79, ammo: "7.62mm", cap: 5, s: { 威力: 80, 射速: 35, 子弹下坠: 50, 穿透: 75 }, tip: "<b>K98 替代品</b>。仅在 Erangel / Vikendi 出现，数据与 K98 完全相同。" },
+    { name: "M24", tier: "T1", cp: false, dmg: 75, ammo: "7.62mm", cap: 5, s: { 威力: 78, 射速: 40, 子弹下坠: 45, 穿透: 80 }, tip: "<b>三级头神器</b>。三级头一枪不秒但仅剩 1HP，射速比 K98 略快，老牌中远程狙。" },
+    { name: "Win94", tier: "T3", cp: false, dmg: 66, ammo: ".45 ACP", cap: 8, s: { 威力: 60, 射速: 50, 子弹下坠: 60, 穿透: 50 }, tip: "<b>米拉玛限定</b>。无瞄具槽位（仅自带的 2.7x 红点），只能近中距离使用。" }
+  ],
+  dmr: [
+    { name: "Mk14 EBR", tier: "T1", cp: true, dmg: 54, ammo: "7.62mm", cap: 10, s: { 威力: 92, 射速: 75, 后坐力: 60, 稳定性: 75 }, tip: "<b>空投全自动DMR</b>。可切换全自动模式，决赛圈推圈神器，单点也可两枪二级头。" },
+    { name: "Dragunov", tier: "T1", cp: false, dmg: 53, ammo: "7.62mm", cap: 10, s: { 威力: 90, 射速: 60, 后坐力: 65, 稳定性: 70 }, tip: "<b>新版本主力DMR</b>。Rondo / Erangel 常驻，伤害仅次于 Mk14，实用性极高。" },
+    { name: "SLR", tier: "T1", cp: false, dmg: 49, ammo: "7.62mm", cap: 10, s: { 威力: 86, 射速: 60, 后坐力: 70, 稳定性: 60 }, tip: "<b>DMR 伤害王</b>。两枪二级头，但后坐力大，建议点射使用。" },
+    { name: "SKS", tier: "T2", cp: false, dmg: 47, ammo: "7.62mm", cap: 10, s: { 威力: 82, 射速: 70, 后坐力: 60, 稳定性: 70 }, tip: "<b>经典7.62 DMR</b>。容量大、可全自动跟枪。新手过渡狙的首选。" },
+    { name: "VSS Vintorez", tier: "T3", cp: false, dmg: 45, ammo: "9mm", cap: 10, s: { 威力: 78, 射速: 75, 后坐力: 30, 稳定性: 85 }, tip: "<b>自带消音+4倍镜</b>。9mm 弹道下坠极大，仅近中距离有效。打人不暴露位置。" },
+    { name: "Mk12", tier: "T2", cp: false, dmg: 43, ammo: "5.56mm", cap: 20, s: { 威力: 76, 射速: 75, 后坐力: 35, 稳定性: 85 }, tip: "<b>5.56 顶级DMR</b>。容量 20 发、后坐力小，唯一可装战术枪托的 DMR。" },
+    { name: "Mini14", tier: "T1", cp: false, dmg: 42, ammo: "5.56mm", cap: 20, s: { 威力: 74, 射速: 80, 后坐力: 25, 稳定性: 90 }, tip: "<b>稳定中远程</b>。后坐力极小，配 6 倍镜可单点远距离敌人，5.56 子弹普及。" },
+    { name: "QBU88", tier: "T2", cp: false, dmg: 42, ammo: "5.56mm", cap: 10, s: { 威力: 74, 射速: 75, 后坐力: 30, 稳定性: 88 }, tip: "<b>自带脚架</b>。趴下射击稳如老狗，Sanhok 地图常出。" }
+  ],
+  smg: [
+    { name: "UMP45", tier: "T1", cp: false, dmg: 42, ammo: "9mm", cap: 25, s: { 威力: 72, 射速: 75, 后坐力: 30, 稳定性: 88 }, tip: "<b>SMG 最高基础伤害</b>。点射稳定，可作为主武器+狙击的组合一员，地图常驻。" },
+    { name: "Tommy Gun", tier: "T2", cp: false, dmg: 40, ammo: "9mm", cap: 30, s: { 威力: 70, 射速: 80, 后坐力: 40, 稳定性: 75 }, tip: "<b>大弹匣压制</b>。无法上瞄具，仅适合家里搜不到东西时过渡。" },
+    { name: "PP-19 Bizon", tier: "T2", cp: false, dmg: 38, ammo: "9mm", cap: 53, s: { 威力: 66, 射速: 85, 后坐力: 30, 稳定性: 85 }, tip: "<b>53发自带大弹匣</b>。无需扩容，扫射不停手，但无后握把槽位。" },
+    { name: "P90", tier: "T1", cp: true, dmg: 35, ammo: "5.7mm", cap: 50, s: { 威力: 60, 射速: 95, 后坐力: 25, 稳定性: 92 }, tip: "<b>空投限定SMG</b>。专属 5.7mm 子弹，50 发弹匣不可扩容，DPS 顶级。" },
+    { name: "JS9", tier: "T2", cp: false, dmg: 32, ammo: "9mm", cap: 40, s: { 威力: 56, 射速: 95, 后坐力: 30, 稳定性: 85 }, tip: "<b>萨诺限定</b>。射速极快，配扩容+消音器是丛林贴脸打法神器。" },
+    { name: "MP5K", tier: "T1", cp: false, dmg: 32, ammo: "9mm", cap: 30, s: { 威力: 56, 射速: 95, 后坐力: 25, 稳定性: 92 }, tip: "<b>维寒迪限定</b>。可装枪托+所有 SMG 配件，稳定性最高的 SMG。" },
+    { name: "Vector", tier: "T1", cp: false, dmg: 31, ammo: "9mm", cap: 19, s: { 威力: 54, 射速: 100, 后坐力: 25, 稳定性: 90 }, tip: "<b>射速之王</b>。配扩容后稳如机枪，刚枪点突几乎无敌。无扩容仅 19 发要小心断弹。" },
+    { name: "Micro UZI", tier: "T2", cp: false, dmg: 26, ammo: "9mm", cap: 25, s: { 威力: 46, 射速: 100, 后坐力: 30, 稳定性: 80 }, tip: "<b>近战机关枪</b>。射速最快，配消音+扩容，10 米内贴脸无敌。" }
+  ],
+  lmg: [
+    { name: "DP-28", tier: "T1", cp: false, dmg: 52, ammo: "7.62mm", cap: 47, s: { 威力: 88, 射速: 75, 后坐力: 50, 稳定性: 80 }, tip: "<b>转盘机枪</b>。47 发盘式弹匣，无瞄具槽位仅自带准星。中近距离面板伤害恐怖。" },
+    { name: "MG3", tier: "T1", cp: true, dmg: 42, ammo: "7.62mm", cap: 75, s: { 威力: 74, 射速: 100, 后坐力: 60, 稳定性: 70 }, tip: "<b>空投限定LMG</b>。射速最快、容量最大，可切换 660/990 RPM 双射速。" },
+    { name: "M249", tier: "T1", cp: true, dmg: 41, ammo: "5.56mm", cap: 75, s: { 威力: 72, 射速: 90, 后坐力: 45, 稳定性: 78 }, tip: "<b>经典空投机枪</b>。100 发弹链，弹药消耗快但后坐力可控，决赛圈架点神器。" }
+  ],
+  sg: [
+    { name: "DBS", tier: "T1", cp: true, dmg: 99, ammo: "12号弹", cap: 14, s: { 威力: 100, 射速: 70, 散布: 30, 稳定性: 80 }, tip: "<b>空投霰弹之王</b>。双管+14 发弹仓，可两枪连发。专属 12 号弹，近距离一发收人。" },
+    { name: "O12", tier: "T1", cp: false, dmg: 28, ammo: "12号弹", cap: 5, s: { 威力: 90, 射速: 95, 散布: 40, 稳定性: 75 }, tip: "<b>全自动霰弹</b>。可装步枪配件、连续扣扳机射出，是 Karakin 室内战神器（每发 9 颗弹丸）。" },
+    { name: "S1897", tier: "T2", cp: false, dmg: 26, ammo: "12号弹", cap: 5, s: { 威力: 88, 射速: 50, 散布: 35, 稳定性: 80 }, tip: "<b>泵动霰弹经典</b>。子弹散布小、伤害高，一发可秒二级甲玩家（每发 9 颗弹丸）。" },
+    { name: "S686", tier: "T2", cp: false, dmg: 26, ammo: "12号弹", cap: 2, s: { 威力: 88, 射速: 80, 散布: 35, 稳定性: 80 }, tip: "<b>双管霰弹</b>。两发连射可秒人，但仅 2 发需配速装器。开局神器。" },
+    { name: "S12K", tier: "T2", cp: false, dmg: 23, ammo: "12号弹", cap: 5, s: { 威力: 80, 射速: 85, 散布: 45, 稳定性: 75 }, tip: "<b>半自动霰弹</b>。可装步枪所有配件包括瞄具，扩容后 8 发，灵活性高。" }
+  ]
+};
+function renderWeapons(cat) {
+  const grid = document.getElementById("weaponGrid");
+  const items = WEAPONS[cat] || [];
+  const tierClass = (t) => ({"T1":"t1","T2":"t2","T3":"t3"})[t] || "t3";
+  grid.innerHTML = items.map(w => `
+    <div class="weapon-card">
+      <div class="row1">
+        <div class="name">${w.name}</div>
+        <div class="badges">
+          ${w.cp ? '<div class="badge cp">空投</div>' : ''}
+          <div class="badge ${tierClass(w.tier)}">${w.tier}</div>
+        </div>
+      </div>
+      <div class="type"><span><b>口径</b> ${w.ammo}</span><span><b>容量</b> ${w.cap}</span></div>
+      <div class="dmg-row">
+        <div class="dmg-label">基础伤害</div>
+        <div class="dmg-val">${w.dmg}</div>
+        <div class="dmg-unit">HP / 弹</div>
+      </div>
+      ${Object.entries(w.s).map(([k,v]) => `
+        <div class="stat-row">
+          <div class="lab">${k}</div>
+          <div class="bar"><i style="width:${v}%"></i></div>
+          <div class="num2">${v}</div>
+        </div>
+      `).join("")}
+      <div class="tip">${w.tip}</div>
+    </div>
+  `).join("");
+}
+document.querySelectorAll("#weaponTabs button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#weaponTabs button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderWeapons(btn.dataset.cat);
+  });
+});
+renderWeapons("ar");
+
+const MAPS = [
+  { id: "erangel", name: "Erangel 艾伦格", size: "8×8", bio: "经典海岛 · 100 人",
+    desc: "PUBG 最经典的地图，地形多样化，资源分布均衡。中后期车辆机动性强，决赛圈通常在山地或田野。",
+    cards: [
+      { type: "tip", h: "推荐跳点", t: "学校（资源密集，刚枪练习）/ 军事基地（顶级资源，三方混战）/ G港（车辆多、转移方便）" },
+      { type: "win", h: "理想转移路线", t: "西部跳→沿河往东→Pochinki 补给→根据圈位上山。海岛中部富资源点适合中段抓人。" },
+      { type: "warn", h: "注意事项", t: "桥头蹲守严重，过桥前先扔烟。麦田圈最考验趴地伪装，G港跳伞建议落到货柜区拿AR。" },
+      { type: "h", h: "决赛圈打法", t: "山地圈占高点；平原圈备好烟雾+雷+三级头，靠车做掩体推圈。" }
+    ]
+  },
+  { id: "miramar", name: "Miramar 米拉玛", size: "8×8", bio: "沙漠地图 · 100 人",
+    desc: "广袤沙漠，适合远程对枪。物资分布两极：城镇资源好但地形开阔，野外山区适合架枪伏击。",
+    cards: [
+      { type: "tip", h: "推荐跳点", t: "Pecado（赌场顶级资源）/ Power Grid（电网少争抢）/ Hacienda（豪宅密集）" },
+      { type: "win", h: "理想转移路线", t: "城镇→沿主干公路开车转移→提前到圈中山头架点。沙漠车比海岛重要 10 倍。" },
+      { type: "warn", h: "注意事项", t: "沙漠地形开阔，移动必带掩体。趴地+三级甲可大幅降低被狙概率。" },
+      { type: "h", h: "决赛圈打法", t: "决赛圈常在岩石或山头，远程 DMR + AR 配置最合理。" }
+    ]
+  },
+  { id: "sanhok", name: "Sanhok 萨诺", size: "4×4", bio: "丛林速决 · 100 人",
+    desc: "节奏极快的小图，缩圈速度更快、毒伤害更高。整局以中近距离遭遇战为主。",
+    cards: [
+      { type: "tip", h: "推荐跳点", t: "Bootcamp（顶级集合点）/ Paradise（高架房）/ Ruins（中部废墟）" },
+      { type: "win", h: "理想转移路线", t: "落地刚→快速搜物资→3 分钟内必须转移到圈内。" },
+      { type: "warn", h: "注意事项", t: "毒圈伤害递增很猛。丛林视野差，多用脚步声判断敌人方位。" },
+      { type: "h", h: "决赛圈打法", t: "雷与烟雾消耗品超关键。副武器推荐 Vector / UMP45 应对突进。" }
+    ]
+  },
+  { id: "vikendi", name: "Vikendi 维寒迪", size: "6×6", bio: "雪地地图 · 100 人",
+    desc: "雪地地图玩家会留下脚印，反侦察能力极重要。资源中等丰富。",
+    cards: [
+      { type: "tip", h: "推荐跳点", t: "Castle（城堡易守难攻）/ Cement Factory（水泥厂物资爆炸）/ Goroka（资源稳定）" },
+      { type: "win", h: "理想转移路线", t: "建议带车，雪地步行慢且暴露脚印。沿铁路转移可走捷径。" },
+      { type: "warn", h: "注意事项", t: "敌人能根据脚印反推你的位置。进房前可绕远路+多次方向变化迷惑追兵。" },
+      { type: "h", h: "决赛圈打法", t: "雪地伪装效果显著，趴地+穿白色道具难以被发现。" }
+    ]
+  },
+  { id: "rondo", name: "Rondo 朗多", size: "8×8", bio: "亚洲风新图 · 100 人",
+    desc: "PUBG MOBILE 7 周年版本（3.7 更新）加入的最新 8×8 地图。融合传统亚洲风情与现代都市，竹林、湖泊、摩天楼并存。",
+    cards: [
+      { type: "tip", h: "推荐跳点", t: "Jadena City 玉甸市（摩天楼层层有物资）/ Rin Jiang 临江（水上餐厅）/ Yu Lin / Lo Hua Xing" },
+      { type: "win", h: "新机制：商店", t: "地图各处分布基础与高级商店，可用游戏内货币购买武器、车辆、补给。决赛圈前必去囤甲药。" },
+      { type: "warn", h: "新机制：EMP 区", t: "EMP 电磁脉冲区内禁止开镜，只能腰射。看到 EMP 警告千万绕开。" },
+      { type: "h", h: "决赛圈打法", t: "Rondo 有两条飞行路线 + 大量制高点。高玩偏爱占领竹林山顶，配 Mk14 / Lynx AMR 远程清场。" }
+    ]
+  },
+  { id: "livik", name: "Livik 利维克", size: "2×2", bio: "极速地图 · 52 人",
+    desc: "PUBG MOBILE 独有快速地图，单局 15 分钟内结束。物资刷新极快，每场都是高强度刚枪。",
+    cards: [
+      { type: "tip", h: "推荐跳点", t: "Hot Springs（温泉中心区）/ East Port（东港）/ Crashed Plane（坠机有空投装备）" },
+      { type: "win", h: "理想转移路线", t: "由于地图小，无需开车，跑步足以转移。优先抢占高点和房区。" },
+      { type: "warn", h: "注意事项", t: "决赛圈来得极快，避免过度搜索物资，3 分钟内完成基础装配即可。" },
+      { type: "h", h: "决赛圈打法", t: "MK14 与 P90 仅在 Livik 出现，遇到必拿。强烈推荐烟雾突进打法。" }
+    ]
+  },
+  { id: "karakin", name: "Karakin 卡拉金", size: "2×2", bio: "沙漠速决 · 64 人",
+    desc: "Miramar 1/4 大小的沙漠图，独有 Black Zone 黑色轰炸区与可破坏墙体（黏性炸弹）。",
+    cards: [
+      { type: "tip", h: "推荐跳点", t: "Al Habar（西部最大城镇）/ Bashara（中部山顶）/ Cargo Ship（船舱内 X-Suit 装备）" },
+      { type: "win", h: "破墙打法", t: "捡到黏性炸弹可炸破房屋墙壁与封闭地下隧道。决赛圈直接破墙偷袭蹲点的敌人。" },
+      { type: "warn", h: "Black Zone 警告", t: "随机出现的黑色轰炸区会摧毁建筑+秒杀房内玩家，听到警报立刻撤出。" },
+      { type: "h", h: "决赛圈打法", t: "地形开阔，三级甲+趴地+烟雾+止疼药是毒边活下去的关键。" }
+    ]
+  },
+  { id: "nusa", name: "Nusa 努萨", size: "1×1", bio: "极小地图 · 28 人",
+    desc: "PUBG MOBILE 最小的经典地图，单局仅约 8 分钟。岛屿设定带有趣味装备：吉利套装、发射器、无敌泡泡。",
+    cards: [
+      { type: "tip", h: "推荐跳点", t: "Bayan Town（中央城镇）/ Jinba Island（吉巴岛）/ Surfing Bay（冲浪湾）" },
+      { type: "win", h: "趣味装备", t: "Recall Tower 可复活队友、Adrenaline Bike 加速移动、Chicken Shop 可购买烤鸡回血。" },
+      { type: "warn", h: "节奏极快", t: "圈刷新非常急，落地不刚就只能毒里跑。基础装备搜满后立刻找战斗。" },
+      { type: "h", h: "决赛圈打法", t: "面板小、人多，雷+霰弹枪是大杀器。28 人决赛圈往往 2-3 分钟内结束。" }
+    ]
+  }
+];
+function renderMaps() {
+  const list = document.getElementById("mapList");
+  const wrap = document.getElementById("mapDetailWrap");
+  list.innerHTML = MAPS.map((m, i) => `
+    <div class="map-pill ${i===0?'active':''}" data-id="${m.id}">
+      <div><div class="mt">${m.name}</div><div class="ms">${m.bio}</div></div>
+      <div class="mr">${m.size}</div>
+    </div>
+  `).join("");
+  wrap.innerHTML = MAPS.map((m, i) => `
+    <div class="map-detail ${i===0?'show':''}" data-detail="${m.id}">
+      <h3>${m.name.split(" ")[0]} <span class="accent">${m.name.split(" ")[1] || ""}</span></h3>
+      <div class="meta">尺寸 <span>${m.size} KM</span> · 类型 <span>${m.bio}</span></div>
+      <p class="desc">${m.desc}</p>
+      <div class="info-grid">
+        ${m.cards.map(c => `
+          <div class="info-card ${c.type}">
+            <div class="h">${c.h}</div>
+            <p>${c.t}</p>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `).join("");
+  document.querySelectorAll(".map-pill").forEach(p => {
+    p.addEventListener("click", () => {
+      document.querySelectorAll(".map-pill").forEach(x => x.classList.remove("active"));
+      p.classList.add("active");
+      document.querySelectorAll(".map-detail").forEach(x => x.classList.remove("show"));
+      document.querySelector(`[data-detail="${p.dataset.id}"]`).classList.add("show");
+    });
+  });
+}
+renderMaps();
+
+const SKILLS = [
+  { n: "01", h: "三连发压枪法", p: "中远距离作战时，使用三连发模式可以大幅降低后坐力。AKM、Beryl M762、M16A4 在这种打法下可以打出极高爆头率。", m: ["压枪","中距离","步枪"] },
+  { n: "02", h: "蹲跳卡视角", p: "在掩体后通过蹲跳露半身极速爆头，是高玩拉枪线的核心技巧。建议分配独立按键到拇指容易触达位置。", m: ["走位","近战","FPP通用"] },
+  { n: "03", h: "听声辨位 360°", p: "戴上耳机后，根据脚步声大小、距离、回声判断敌人楼层、方向。决赛圈听音识别能省下大量交火。", m: ["反侦察","决赛圈"] },
+  { n: "04", h: "烟雾推圈大法", p: "二级烟+三级烟可形成 8 米直径完整掩体。决赛圈遇到无掩体毒圈，直接烟雾+趴地+扛伤推进。", m: ["毒边","决赛圈","团队"] },
+  { n: "05", h: "M24 + AR 双枪流", p: "中距离用 M24 对线、近距离用 AR 突进，配合 6 倍可瞄+红点切换，是最经典高分配装。", m: ["配装","狙击","通用"] },
+  { n: "06", h: "陀螺仪开镜微调", p: "始终开启陀螺仪 + 高数值（300%），开镜后用手腕微动作压枪。比纯手指拖屏精准 30%。", m: ["压枪","设置","FPS"] },
+  { n: "07", h: "雷弹丢点公式", p: "破玻璃雷+破门雷+逼位雷三连可逼出房内敌人。掌握抛物线后能精确投至屋顶或二楼窗口。", m: ["道具","攻坚"] },
+  { n: "08", h: "决赛圈毒边趴地", p: "毒边带 2-3 个急救包+止疼药，趴地不动，待对枪结束坐收渔利，是低操作高收益打法。", m: ["决赛圈","苟分"] },
+  { n: "09", h: "车辆当掩体", p: "车辆中弹会爆炸，但短时间内可作为绝佳移动掩体。正确做法：贴车+蹲下+从车头/车尾露头。", m: ["位移","团队"] },
+  { n: "10", h: "Rondo EMP 反制", p: "进入 EMP 区前先拔出霰弹枪/SMG，腰射伤害不受影响。或扔烟雾遮蔽敌人视线快速通过。", m: ["Rondo","新机制"] },
+  { n: "11", h: "Karakin 破墙偷袭", p: "捡到黏性炸弹（Sticky Bomb）后，蹲点房屋外贴墙引爆。墙破即扔雷，可一波带走整个室内队伍。", m: ["Karakin","攻坚"] },
+  { n: "12", h: "经济地图玩法", p: "Rondo / Metro Royale 模式中，淘汰敌人捡 UC 卡、低价位优先购买急救包+三级甲，决赛前再升武器。", m: ["经济","Rondo"] }
+];
+document.getElementById("skillGrid").innerHTML = SKILLS.map(s => `
+  <div class="skill-card">
+    <div class="num3">${s.n}</div>
+    <h4>${s.h}</h4>
+    <p>${s.p}</p>
+    <div class="meta">${s.m.map(x => `<span class="chip">#${x}</span>`).join("")}</div>
+  </div>
+`).join("");
+</script>
+</body>
+</html>
